@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل فعاليات الجامعة الافتراضية</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg svu-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="logo.jpg" alt="SVU" class="brand-logo" onerror="this.src='https://placehold.co/48x48/1a3a6b/c9a227?text=SVU'">
+      <div>
+        <div class="brand-text">دليل فعاليات الجامعة</div>
+        <div class="brand-sub">الجامعة الافتراضية السورية</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door ms-1"></i> الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html"><i class="bi bi-calendar-event ms-1"></i> الفعاليات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle ms-1"></i> عن الدليل</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope ms-1"></i> اتصل بنا</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="hero-badge fade-in-up"><i class="bi bi-stars ms-1"></i> الجامعة الافتراضية السورية</span>
+        <h1 class="fade-in-up delay-1">دليلك الشامل<br><span>لفعاليات الجامعة</span></h1>
+        <p class="lead fade-in-up delay-2">اكتشف المئات من الفعاليات الثقافية والرياضية والفنية، وكن جزءاً من مجتمع جامعي نابض بالحياة.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap fade-in-up delay-3">
+          <a href="events.html" class="btn btn-gold px-4"><i class="bi bi-calendar2-check ms-2"></i>استكشف الفعاليات</a>
+          <a href="about.html" class="btn btn-outline-light px-4">تعرف علينا</a>
+        </div>
+        <div class="hero-stats fade-in-up delay-3">
+          <div class="hero-stat"><div class="num">+120</div><div class="lbl">فعالية سنوياً</div></div>
+          <div class="hero-stat"><div class="num">+5000</div><div class="lbl">مشارك</div></div>
+          <div class="hero-stat"><div class="num">8</div><div class="lbl">تصنيفات</div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=480&q=80"
+             alt="جامعة" style="border-radius:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CATEGORIES -->
+<section class="section-pad bg-light-blue">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">تصنيفات الفعاليات</h2>
+      <p class="section-subtitle">اختر تصنيفك المفضل واستكشف فعالياته</p>
+    </div>
+    <div class="row g-3 justify-content-center" id="catGrid">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=culture" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">🎭</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">ثقافة</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=sport" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">⚽</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">رياضة</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=music" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">🎵</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">موسيقى</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=family" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">👨‍👩‍👧</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">عائلي</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=tech" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">💻</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">تقنية</div>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="events.html?cat=art" class="d-block text-center text-decoration-none p-3 bg-white rounded-3 shadow-sm" style="transition:.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2rem">🎨</div>
+          <div style="font-weight:700;color:var(--primary);margin-top:.4rem;font-size:.9rem">فنون</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SLIDER -->
+<section class="section-pad">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-1 flex-wrap gap-2">
+      <div>
+        <h2 class="section-title mb-0">فعاليات بارزة هذا الأسبوع</h2>
+        <hr class="divider-gold">
+      </div>
+      <a href="events.html" class="btn btn-outline-svu btn-sm">عرض الكل <i class="bi bi-arrow-left ms-1"></i></a>
+    </div>
+    <div class="featured-slider-wrapper">
+      <button class="slider-arrow prev" id="featSlider-prev"><i class="bi bi-chevron-right"></i></button>
+      <button class="slider-arrow next" id="featSlider-next"><i class="bi bi-chevron-left"></i></button>
+      <div class="slider-track" id="featSlider"></div>
+    </div>
+    <div class="slider-nav" id="featDots"></div>
+  </div>
+</section>
+
+<!-- LATEST EVENTS GRID -->
+<section class="section-pad bg-light-blue">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-1 flex-wrap gap-2">
+      <div>
+        <h2 class="section-title mb-0">أحدث الفعاليات</h2>
+        <hr class="divider-gold">
+      </div>
+      <a href="events.html" class="btn btn-outline-svu btn-sm">عرض الكل <i class="bi bi-arrow-left ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="latestGrid"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER BANNER -->
+<section style="background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:3rem 0;color:#fff">
+  <div class="container text-center">
+    <h3 style="font-weight:900;margin-bottom:.5rem">لا تفوّت أي فعالية!</h3>
+    <p style="color:rgba(255,255,255,.8);margin-bottom:1.5rem">اشترك في نشرتنا وستصلك الفعاليات مباشرة إلى بريدك.</p>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="أدخل بريدك الإلكتروني" style="font-family:'Cairo',sans-serif">
+          <button class="btn btn-gold px-4" style="font-family:'Cairo',sans-serif;font-weight:700">اشترك</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="svu-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <img src="logo.jpg" alt="SVU" class="footer-logo" onerror="this.src='https://placehold.co/60x60/1a3a6b/c9a227?text=SVU'">
+        <h5>دليل فعاليات الجامعة</h5>
+        <p style="font-size:.9rem;color:rgba(255,255,255,.6)">منصتك الشاملة لمتابعة كل فعاليات الجامعة الافتراضية السورية.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="events.html">كل الفعاليات</a></li>
+          <li><a href="about.html">عن الدليل</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>التصنيفات</h5>
+        <ul>
+          <li><a href="events.html">🎭 ثقافة وفنون</a></li>
+          <li><a href="events.html">⚽ رياضة</a></li>
+          <li><a href="events.html">🎵 موسيقى</a></li>
+          <li><a href="events.html">👨‍👩‍👧 فعاليات عائلية</a></li>
+          <li><a href="events.html">💻 تقنية وابتكار</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>تواصل معنا</h5>
+        <ul>
+          <li><i class="bi bi-envelope text-warning ms-1"></i> events@svu.edu.sy</li>
+          <li><i class="bi bi-telephone text-warning ms-1"></i> +963 11 123 4567</li>
+          <li><i class="bi bi-geo-alt text-warning ms-1"></i> دمشق، سوريا</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="copy">© 2025 الجامعة الافتراضية السورية — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Populate featured slider
+  const featTrack = document.getElementById('featSlider');
+  EVENTS.filter(e => e.featured).forEach(ev => {
+    const div = document.createElement('div');
+    div.className = 'slide-item';
+    div.innerHTML = buildCard(ev);
+    featTrack.appendChild(div);
+  });
+  initSlider('featSlider', 'featDots');
+
+  // Populate latest grid
+  const grid = document.getElementById('latestGrid');
+  EVENTS.forEach(ev => {
+    const col = document.createElement('div');
+    col.className = 'col-lg-4 col-md-6 fade-in-up';
+    col.innerHTML = buildCard(ev);
+    grid.appendChild(col);
+  });
+});
+</script>
+</body>
+</html>

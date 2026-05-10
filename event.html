@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الفعالية — دليل فعاليات SVU</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg svu-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="logo.jpg" alt="SVU" class="brand-logo" onerror="this.src='https://placehold.co/48x48/1a3a6b/c9a227?text=SVU'">
+      <div>
+        <div class="brand-text">دليل فعاليات الجامعة</div>
+        <div class="brand-sub">الجامعة الافتراضية السورية</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door ms-1"></i> الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.html"><i class="bi bi-calendar-event ms-1"></i> الفعاليات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle ms-1"></i> عن الدليل</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope ms-1"></i> اتصل بنا</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- DETAIL HERO -->
+<div id="detailHero"></div>
+
+<!-- MAIN CONTENT -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Left: Details -->
+      <div class="col-lg-8">
+        <!-- Description -->
+        <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+          <h3 style="color:var(--primary);font-weight:700;margin-bottom:1rem"><i class="bi bi-file-text ms-2 text-warning"></i>وصف الفعالية</h3>
+          <p id="eventDesc" style="line-height:1.9;color:var(--text)"></p>
+          <p style="line-height:1.9;color:var(--text-muted)">
+            تُعدّ هذه الفعالية من أبرز النشاطات التي تنظمها الجامعة الافتراضية السورية سنوياً، وتهدف إلى تعزيز الروابط بين الطلاب وتنمية مهاراتهم ضمن بيئة أكاديمية محفّزة ومبدعة. يُرحَّب بجميع أفراد المجتمع الجامعي للمشاركة والمتابعة.
+          </p>
+        </div>
+
+        <!-- Gallery -->
+        <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+          <h3 style="color:var(--primary);font-weight:700;margin-bottom:1rem"><i class="bi bi-images ms-2 text-warning"></i>معرض الصور</h3>
+          <div class="gallery-grid" id="gallery"></div>
+        </div>
+
+        <!-- Map -->
+        <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+          <h3 style="color:var(--primary);font-weight:700;margin-bottom:1rem"><i class="bi bi-map ms-2 text-warning"></i>الموقع</h3>
+          <div class="map-placeholder">
+            <div class="text-center">
+              <i class="bi bi-geo-alt-fill" style="font-size:2.5rem;color:var(--primary);display:block;margin-bottom:.5rem"></i>
+              <span id="mapLocation"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sidebar -->
+      <div class="col-lg-4">
+        <!-- Event Info Card -->
+        <div class="bg-white rounded-3 p-4 shadow-sm mb-4" id="infoCard"></div>
+
+        <!-- Action Buttons -->
+        <div class="d-grid gap-2 mb-4">
+          <button class="btn btn-gold" onclick="addToCalendar()">
+            <i class="bi bi-calendar-plus ms-2"></i> أضف للتقويم
+          </button>
+          <button class="btn btn-svu" data-bs-toggle="modal" data-bs-target="#shareModal">
+            <i class="bi bi-share ms-2"></i> شارك الفعالية
+          </button>
+          <a href="events.html" class="btn btn-outline-svu">
+            <i class="bi bi-arrow-right ms-2"></i> العودة للفعاليات
+          </a>
+        </div>
+
+        <!-- Register Banner -->
+        <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:14px;padding:1.5rem;color:#fff;text-align:center">
+          <i class="bi bi-person-check-fill" style="font-size:2rem;color:var(--gold-light)"></i>
+          <h5 style="margin:.75rem 0 .5rem;font-weight:700">سجّل حضورك الآن</h5>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.8);margin-bottom:1rem">الأماكن محدودة — لا تفوّت الفرصة!</p>
+          <button class="btn btn-gold w-100">تسجيل الحضور</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Events -->
+    <div class="mt-5">
+      <h3 class="section-title mb-1">فعاليات ذات صلة</h3>
+      <hr class="divider-gold">
+      <div class="row g-4" id="relatedGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE MODAL -->
+<div class="modal fade" id="shareModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;font-family:'Cairo',sans-serif">
+      <div class="modal-header" style="background:var(--primary);color:#fff;border-radius:16px 16px 0 0">
+        <h5 class="modal-title"><i class="bi bi-share ms-2"></i>شارك الفعالية</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <p style="color:var(--text-muted);margin-bottom:1.5rem">شارك هذه الفعالية مع أصدقائك عبر:</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <button class="btn" style="background:#1877f2;color:#fff;border-radius:10px;padding:.6rem 1.2rem;font-family:'Cairo',sans-serif"><i class="bi bi-facebook ms-1"></i> فيسبوك</button>
+          <button class="btn" style="background:#25D366;color:#fff;border-radius:10px;padding:.6rem 1.2rem;font-family:'Cairo',sans-serif"><i class="bi bi-whatsapp ms-1"></i> واتساب</button>
+          <button class="btn" style="background:#1da1f2;color:#fff;border-radius:10px;padding:.6rem 1.2rem;font-family:'Cairo',sans-serif"><i class="bi bi-twitter-x ms-1"></i> تويتر</button>
+        </div>
+        <hr style="margin:1.5rem 0">
+        <div class="input-group">
+          <input type="text" class="form-control" id="shareLink" value="" readonly style="font-family:'Cairo',sans-serif;font-size:.85rem">
+          <button class="btn btn-svu" onclick="copyLink()"><i class="bi bi-clipboard ms-1"></i> نسخ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="svu-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <img src="logo.jpg" alt="SVU" class="footer-logo" onerror="this.src='https://placehold.co/60x60/1a3a6b/c9a227?text=SVU'">
+        <h5>دليل فعاليات الجامعة</h5>
+        <p style="font-size:.9rem;color:rgba(255,255,255,.6)">منصتك الشاملة لمتابعة كل فعاليات الجامعة الافتراضية السورية.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="events.html">كل الفعاليات</a></li>
+          <li><a href="about.html">عن الدليل</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>التصنيفات</h5>
+        <ul>
+          <li><a href="events.html">🎭 ثقافة وفنون</a></li>
+          <li><a href="events.html">⚽ رياضة</a></li>
+          <li><a href="events.html">🎵 موسيقى</a></li>
+          <li><a href="events.html">👨‍👩‍👧 فعاليات عائلية</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>تواصل معنا</h5>
+        <ul>
+          <li><i class="bi bi-envelope text-warning ms-1"></i> events@svu.edu.sy</li>
+          <li><i class="bi bi-telephone text-warning ms-1"></i> +963 11 123 4567</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="copy">© 2025 الجامعة الافتراضية السورية — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+const GALLERY_IMGS = [
+  'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80',
+  'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80',
+  'https://images.unsplash.com/photo-1504680177321-2e6a879aac86?w=400&q=80',
+  'https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=400&q=80',
+  'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=400&q=80',
+  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80',
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const id = parseInt(new URLSearchParams(location.search).get('id')) || 1;
+  const ev = EVENTS.find(e => e.id === id) || EVENTS[0];
+
+  // Hero
+  document.getElementById('detailHero').innerHTML = `
+    <div class="detail-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,.7)">الرئيسية</a></li>
+            <li class="breadcrumb-item"><a href="events.html" style="color:rgba(255,255,255,.7)">الفعاليات</a></li>
+            <li class="breadcrumb-item active" style="color:var(--gold-light)">${ev.title}</li>
+          </ol>
+        </nav>
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="hero-badge mb-2 d-inline-block">${ev.catLabel}</span>
+            <h1 style="font-weight:900">${ev.title}</h1>
+            <div class="d-flex flex-wrap gap-3 mt-3" style="font-size:.95rem;color:rgba(255,255,255,.8)">
+              <span><i class="bi bi-calendar3 ms-1 text-warning"></i>${ev.dateLabel}</span>
+              <span><i class="bi bi-clock ms-1 text-warning"></i>${ev.time}</span>
+              <span><i class="bi bi-geo-alt ms-1 text-warning"></i>${ev.location}</span>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <img src="${ev.img}" alt="${ev.title}" style="width:100%;border-radius:14px;max-height:280px;object-fit:cover;box-shadow:0 12px 40px rgba(0,0,0,.4)">
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // Description
+  document.getElementById('eventDesc').textContent = ev.desc;
+  document.getElementById('mapLocation').textContent = ev.location;
+
+  // Gallery
+  const gal = document.getElementById('gallery');
+  GALLERY_IMGS.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'صورة من الفعالية';
+    img.loading = 'lazy';
+    gal.appendChild(img);
+  });
+
+  // Info Card
+  document.getElementById('infoCard').innerHTML = `
+    <h5 style="color:var(--primary);font-weight:700;margin-bottom:1.25rem"><i class="bi bi-info-circle ms-2 text-warning"></i>معلومات الفعالية</h5>
+    <ul style="list-style:none;padding:0;font-size:.93rem">
+      <li class="d-flex align-items-start gap-2 mb-3 pb-3 border-bottom">
+        <i class="bi bi-calendar3 text-warning mt-1"></i>
+        <div><strong style="color:var(--primary)">التاريخ</strong><br>${ev.dateLabel}</div>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-3 pb-3 border-bottom">
+        <i class="bi bi-clock text-warning mt-1"></i>
+        <div><strong style="color:var(--primary)">الوقت</strong><br>${ev.time}</div>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-3 pb-3 border-bottom">
+        <i class="bi bi-geo-alt text-warning mt-1"></i>
+        <div><strong style="color:var(--primary)">المكان</strong><br>${ev.location}</div>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-3 pb-3 border-bottom">
+        <i class="bi bi-tag text-warning mt-1"></i>
+        <div><strong style="color:var(--primary)">التصنيف</strong><br><span class="badge ${CAT_COLORS[ev.category]} px-3 py-2">${ev.catLabel}</span></div>
+      </li>
+      <li class="d-flex align-items-start gap-2">
+        <i class="bi bi-people text-warning mt-1"></i>
+        <div><strong style="color:var(--primary)">المشاركون</strong><br>مفتوح للجميع</div>
+      </li>
+    </ul>`;
+
+  // Share link
+  document.getElementById('shareLink').value = location.href;
+
+  // Related
+  const related = EVENTS.filter(e => e.id !== ev.id).slice(0, 3);
+  document.getElementById('relatedGrid').innerHTML = related.map(r => `
+    <div class="col-lg-4 col-md-6">${buildCard(r, true)}</div>
+  `).join('');
+
+  document.title = `${ev.title} — دليل فعاليات SVU`;
+});
+
+function addToCalendar() {
+  alert('تمت إضافة الفعالية إلى تقويمك! ✅');
+}
+function copyLink() {
+  navigator.clipboard.writeText(location.href).then(() => {
+    const btn = document.querySelector('#shareModal .btn-svu');
+    btn.innerHTML = '<i class="bi bi-check2 ms-1"></i> تم النسخ';
+    setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard ms-1"></i> نسخ', 2000);
+  });
+}
+</script>
+</body>
+</html>
